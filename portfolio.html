@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meruert Turarova — Portfolio</title>
+<style>
+:root{--bg:#0a0a0f;--fg:#f0ece3;--a1:#ff3cac;--a2:#784ba0;--a3:#2b86c5;--a4:#f9ca24;--muted:#666;--card:#12121a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;cursor:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--a1);color:#fff}
+.cursor{position:fixed;width:20px;height:20px;border:2px solid var(--a1);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s,background .2s;mix-blend-mode:difference}
+.cursor.hover{transform:scale(2.5);background:var(--a1)}
+nav{position:fixed;top:0;left:0;right:0;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;mix-blend-mode:difference}
+nav .logo{font-size:2rem;font-weight:900;letter-spacing:-.05em;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a4),var(--a1));background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoGrad 4s ease infinite;transition:.3s}
+nav .logo:hover{transform:scale(1.1) rotate(-3deg)}
+@keyframes logoGrad{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav ul a{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:.3s;position:relative}
+nav ul a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:.4s}
+nav ul a:hover::after{width:100%}
+.hero{min-height:100vh;padding:0 4rem;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--a2),var(--a1),var(--a3));opacity:.2;filter:blur(120px);animation:hue 10s infinite alternate}
+@keyframes hue{to{filter:blur(120px) hue-rotate(120deg)}}
+.hero-left{position:relative;z-index:2}
+.hero-left .intro{font-size:.85rem;letter-spacing:.3em;color:var(--a4);margin-bottom:2rem;font-weight:700;opacity:0;animation:fadeUp 1s .2s forwards}
+.hero-left h1{font-size:clamp(5rem,12vw,11rem);line-height:.85;font-weight:900;letter-spacing:-.05em}
+.hero-left h1 .word{display:inline-block;opacity:0;transform:translateY(80px);animation:wordIn 1s forwards}
+.hero-left h1 .word:nth-child(1){animation-delay:.3s}
+.hero-left h1 .word:nth-child(2){animation-delay:.5s}
+.hero-left h1 .line2{background:linear-gradient(90deg,var(--a1),var(--a3),var(--a4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:grad 4s ease infinite}
+@keyframes grad{0%,100%{background-position:0%}50%{background-position:100%}}
+@keyframes wordIn{to{opacity:1;transform:translateY(0)}}
+.hero-left .sub{font-size:1.15rem;color:var(--muted);margin-top:2.5rem;max-width:440px;line-height:1.7;opacity:0;animation:fadeUp 1s .8s forwards}
+.hero-left .cta{display:flex;gap:1.5rem;margin-top:3rem;flex-wrap:wrap;opacity:0;animation:fadeUp 1s 1s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.btn{padding:1rem 2.5rem;border-radius:50px;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s;display:inline-block;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff;box-shadow:0 10px 40px rgba(255,60,172,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 50px rgba(255,60,172,.5)}
+.btn-ghost{border:2px solid var(--fg);color:var(--fg)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg)}
+.hero-right{position:relative;z-index:2;display:flex;justify-content:center;opacity:0;animation:fadeScale 1.2s .6s forwards}
+@keyframes fadeScale{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.photo-frame{position:relative;width:340px;height:460px}
+.photo-frame::before{content:'';position:absolute;inset:-15px;border:2px solid var(--a1);border-radius:20px;transform:rotate(6deg);transition:.4s;animation:rotateBorder 6s infinite alternate}
+.photo-frame::after{content:'';position:absolute;inset:-15px;border:2px solid var(--a3);border-radius:20px;transform:rotate(-4deg);transition:.4s;animation:rotateBorder2 6s infinite alternate}
+@keyframes rotateBorder{to{transform:rotate(12deg)}}
+@keyframes rotateBorder2{to{transform:rotate(-10deg)}}
+.photo{width:100%;height:100%;object-fit:cover;border-radius:16px;position:relative;z-index:2;filter:contrast(1.1) saturate(1.2)}
+.sticker{position:absolute;bottom:-25px;right:-40px;background:var(--a4);color:var(--bg);padding:1.2rem 1.8rem;border-radius:16px;font-weight:800;font-size:1rem;transform:rotate(-12deg);z-index:3;box-shadow:0 15px 40px rgba(249,202,36,.4);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-8px)}}
+.name-tag{position:absolute;top:-20px;left:-30px;font-size:2.5rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,var(--a1),var(--a3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:rotate(-8deg);z-index:3;animation:bounce2 3s infinite}
+@keyframes bounce2{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-6px)}}
+.marquee{padding:2rem 0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));overflow:hidden;white-space:nowrap;transform:rotate(-2deg);margin:4rem -2rem;position:relative}
+.marquee span{display:inline-block;font-size:2rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;animation:scroll 20s linear infinite;padding:0 2rem}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:8rem 4rem;position:relative}
+.section-head{display:flex;align-items:flex-end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
+.section-head .num{font-size:10rem;font-weight:900;line-height:.8;background:linear-gradient(135deg,var(--a1),var(--a3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.4}
+.section-head h2{font-size:clamp(3rem,6vw,5rem);font-weight:900;letter-spacing:-.03em}
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1s,transform 1s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 1s,transform 1s}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 1s,transform 1s}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem}
+.about-text p{font-size:1.2rem;margin-bottom:1.5rem;color:#ccc;line-height:1.8}
+.about-text p:first-child{font-size:1.6rem;font-weight:700;color:var(--fg);line-height:1.4}
+.about-card{background:linear-gradient(135deg,var(--a2),var(--a1));padding:3rem;border-radius:24px;position:relative;overflow:hidden;transition:.4s}
+.about-card:hover{transform:scale(1.02) rotate(1deg)}
+.about-card::before{content:'"';position:absolute;top:-2rem;left:1rem;font-size:15rem;font-family:serif;color:rgba(255,255,255,.1);line-height:1}
+.about-card .fact{margin-bottom:2rem;position:relative;z-index:2}
+.about-card .fact .label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--a4);text-transform:uppercase;margin-bottom:.5rem}
+.about-card .fact .val{font-size:1.5rem;font-weight:800}
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.exp-card{background:var(--card);padding:2.5rem;border-radius:20px;position:relative;overflow:hidden;transition:.4s;border:1px solid #222;opacity:0;transform:translateY(40px)}
+.exp-card.visible{opacity:1;transform:translateY(0)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--a1),var(--a3))}
+.exp-card:hover{transform:translateY(-8px);border-color:var(--a1);box-shadow:0 20px 60px rgba(255,60,172,.15)}
+.exp-card .role{font-size:1.6rem;font-weight:800;margin-bottom:.5rem}
+.exp-card .date{font-size:.8rem;color:var(--a4);font-weight:700;margin-bottom:1rem;letter-spacing:.1em}
+.exp-card .desc{color:#aaa;font-size:.9rem;line-height:1.6}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.proj{aspect-ratio:1;border-radius:24px;overflow:hidden;position:relative;cursor:pointer;transition:.5s;opacity:0;transform:scale(.9)}
+.proj.visible{opacity:1;transform:scale(1)}
+.proj:nth-child(1){background:linear-gradient(135deg,#ff3cac,#784ba0)}
+.proj:nth-child(2){background:linear-gradient(135deg,#2b86c5,#784ba0)}
+.proj:nth-child(3){background:linear-gradient(135deg,#f9ca24,#f0932b)}
+.proj:nth-child(4){background:linear-gradient(135deg,#6a89cc,#b8e994)}
+.proj:nth-child(5){background:linear-gradient(135deg,#ff6b6b,#ee5a24)}
+.proj:nth-child(6){background:linear-gradient(135deg,#74b9ff,#a29bfe)}
+.proj .content{position:absolute;inset:0;padding:2rem;display:flex;flex-direction:column;justify-content:space-between}
+.proj .num{font-size:4rem;font-weight:900;opacity:.2;align-self:flex-end;transition:.4s}
+.proj:hover .num{opacity:.5;transform:scale(1.2)}
+.proj h3{font-size:1.8rem;font-weight:800}
+.proj .cat{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:.5rem}
+.proj .desc{font-size:.85rem;opacity:.9;line-height:1.5}
+.proj:hover{transform:scale(1.05) rotate(2deg);box-shadow:0 25px 60px rgba(0,0,0,.4);z-index:2}
+.intl{padding:6rem 4rem}
+.intl-box{background:linear-gradient(135deg,var(--a2),var(--a1));border-radius:30px;padding:5rem;position:relative;overflow:hidden;transition:.4s}
+.intl-box:hover{transform:scale(1.01)}
+.intl-box::after{content:'✈';position:absolute;font-size:25rem;opacity:.08;right:-5rem;bottom:-8rem;transform:rotate(-15deg);animation:float 6s infinite ease-in-out}
+@keyframes float{0%,100%{transform:rotate(-15deg) translateY(0)}50%{transform:rotate(-15deg) translateY(-20px)}}
+.intl-box h2{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;margin-bottom:1.5rem}
+.intl-box p{font-size:1.2rem;max-width:700px;line-height:1.8;opacity:.95}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.skill-card{background:var(--card);padding:2.5rem;border-radius:20px;border:1px solid #222;transition:.3s;position:relative;overflow:hidden;opacity:0;transform:translateY(40px)}
+.skill-card.visible{opacity:1;transform:translateY(0)}
+.skill-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,var(--a1),transparent);opacity:0;transition:.4s}
+.skill-card:hover::before{opacity:.1}
+.skill-card:hover{border-color:var(--a1);transform:translateY(-5px)}
+.skill-card h3{font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;position:relative;z-index:2}
+.skill-card:nth-child(1) h3{color:var(--a1)}
+.skill-card:nth-child(2) h3{color:var(--a3)}
+.skill-card:nth-child(3) h3{color:var(--a4)}
+.skill-card ul{list-style:none;position:relative;z-index:2}
+.skill-card li{padding:.6rem 0;font-size:.9rem;color:#aaa;border-bottom:1px solid #1f1f1f;transition:.3s;opacity:0;transform:translateX(-10px)}
+.skill-card.visible li{opacity:1;transform:translateX(0)}
+.skill-card li:hover{color:var(--fg);padding-left:.5rem}
+.skill-card li:last-child{border-bottom:none}
+.contact{padding:10rem 4rem;text-align:center;position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,60,172,.15),transparent 60%);pointer-events:none;animation:pulse 4s infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.contact h2{font-size:clamp(4rem,10vw,9rem);font-weight:900;letter-spacing:-.04em;line-height:.9;margin-bottom:3rem;position:relative}
+.contact h2 span{background:linear-gradient(135deg,var(--a1),var(--a4));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.contact .email{font-size:1.8rem;font-weight:700;display:inline-block;padding:1.5rem 3rem;background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff;border-radius:50px;box-shadow:0 15px 50px rgba(255,60,172,.4);transition:.3s;margin-bottom:2.5rem;position:relative}
+.contact .email:hover{transform:scale(1.05) rotate(-2deg);box-shadow:0 20px 60px rgba(255,60,172,.6)}
+.contact .links{display:flex;justify-content:center;gap:2rem;position:relative;flex-wrap:wrap}
+.contact .links a{padding:1rem 2.5rem;background:var(--card);color:var(--fg);border-radius:50px;font-weight:700;font-size:.9rem;border:1px solid #333;transition:.3s}
+.contact .links a:hover{background:var(--a4);color:var(--bg);border-color:var(--a4);transform:translateY(-3px)}
+footer{padding:3rem 4rem;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);border-top:1px solid #222;flex-wrap:wrap;gap:1rem}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:6rem 2rem;gap:3rem}.hero-right{order:-1}.about-grid{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr}.section{padding:5rem 2rem}.intl{padding:4rem 2rem}.intl-box{padding:3rem 2rem}.contact{padding:6rem 2rem}nav{padding:1rem 1.5rem}nav ul{gap:1rem}}
+@media(max-width:600px){.projects{grid-template-columns:1fr}.hero-left h1{font-size:4rem}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<nav>
+  <div class="logo">MT.</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="intro">✦ BUSINESS × MARKETING × CREATIVE</div>
+    <h1><span class="word">Meruert</span><br><span class="word line2">Turarova</span></h1>
+    <p class="sub">Business-minded, creatively driven, always curious about what makes ideas work. Emerging professional in digital marketing, entrepreneurship, and project execution.</p>
+    <div class="cta">
+      <a href="#projects" class="btn btn-primary">Explore Work</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="photo.jpg" alt="Meruert Turarova" class="photo">
+      <div class="sticker">✨ Hello!</div>
+      <div class="name-tag">Turarova</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <span>DIGITAL MARKETING · CONTENT CREATION · ENTREPRENEURSHIP · EVENT MANAGEMENT · PROJECT COORDINATION · INTERNATIONAL EXPERIENCE · BUSINESS ADMINISTRATION ·</span>
+  <span>DIGITAL MARKETING · CONTENT CREATION · ENTREPRENEURSHIP · EVENT MANAGEMENT · PROJECT COORDINATION · INTERNATIONAL EXPERIENCE · BUSINESS ADMINISTRATION ·</span>
+</div>
+
+<section class="section" id="about">
+  <div class="section-head"><span class="num">01</span><h2 class="reveal">About Me</h2></div>
+  <div class="about-grid">
+    <div class="about-text reveal-left">
+      <p>I'm Meruert Turarova — a Business Administration in Entrepreneurship student at Almaty Management University, currently also working as a professor's assistant, supporting academic activities and faculty work.</p>
+      <p>My journey has been shaped by curiosity, initiative, and a desire to understand how ideas become real projects. I've explored digital marketing, content creation, sales leadership, entrepreneurship, customer relations, and event organization.</p>
+      <p>I enjoy working at the intersection of creativity and business — whether creating content, coordinating events, analyzing customer needs, or developing a business idea.</p>
+      <p>My academic exchange semester in Poland expanded my perspective and made me comfortable in international, multicultural environments.</p>
+    </div>
+    <div class="about-card reveal-right">
+      <div class="fact"><div class="label">Education</div><div class="val">AlmaU · 2024–2027</div></div>
+      <div class="fact"><div class="label">GPA</div><div class="val">3.3</div></div>
+      <div class="fact"><div class="label">Languages</div><div class="val">KZ · RU · EN · PL</div></div>
+      <div class="fact"><div class="label">Location</div><div class="val">Almaty 🇰🇿</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-head"><span class="num">02</span><h2 class="reveal">Experience</h2></div>
+  <div class="exp-grid">
+    <div class="exp-card"><div class="role">Professor's Assistant</div><div class="date">CURRENT · UNIVERSITY</div><div class="desc">Supporting academic activities, assisting faculty with research and teaching tasks, contributing to the university's academic environment.</div></div>
+    <div class="exp-card"><div class="role">SMM & Content Specialist</div><div class="date">SEP 2024 – MAY 2025 · ALMAU</div><div class="desc">End-to-end short-form video production, mobile editing, audio design, visual content for social media, real-time event coverage.</div></div>
+    <div class="exp-card"><div class="role">Team Lead / Sales Manager</div><div class="date">SEP 2024 – FEB 2025 · BELES AUTO</div><div class="desc">Promoted Sales Manager → Senior Manager → Head of Department. Structured team processes, optimized workflows, KPI monitoring.</div></div>
+    <div class="exp-card"><div class="role">Administrator / Service Manager</div><div class="date">JUN 2025 – AUG 2025 · BALANCE FITNESS</div><div class="desc">Client relations, amoCRM, memberships, payments, daily cash reporting. Monthly sales plans ~2.5M KZT.</div></div>
+    <div class="exp-card"><div class="role">Tour Guide & Translator</div><div class="date">JUN 2023 – SEP 2024 · TOUR AGENCY</div><div class="desc">Schedule management, group coordination, multilingual communication in Kazakh, Russian, English.</div></div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head"><span class="num">03</span><h2 class="reveal">Projects</h2></div>
+  <div class="projects">
+    <div class="proj"><div class="content"><div class="cat">Entrepreneurship / Marketing</div><h3>Capsforala</h3><p class="desc">Co-Founder & Marketing Lead. CustDev, market analysis, first batch sold out.</p><div class="num">01</div></div></div>
+    <div class="proj"><div class="content"><div class="cat">Event Management</div><h3>StartUp Night</h3><p class="desc">Core organizing committee, two consecutive years.</p><div class="num">02</div></div></div>
+    <div class="proj"><div class="content"><div class="cat">Business Strategy</div><h3>Crack It Case Competition</h3><p class="desc">Marketing strategies & business growth solutions.</p><div class="num">03</div></div></div>
+    <div class="proj"><div class="content"><div class="cat">Entrepreneurship / International</div><h3>Babson Build Kazakhstan</h3><p class="desc">Intensive entrepreneurship & innovation program.</p><div class="num">04</div></div></div>
+    <div class="proj"><div class="content"><div class="cat">Event Management</div><h3>Freshmen Teambuilding 2026</h3><p class="desc">Organizing committee for large-scale onboarding event.</p><div class="num">05</div></div></div>
+    <div class="proj"><div class="content"><div class="cat">International Experience</div><h3>Academic Exchange · Poland</h3><p class="desc">PUEB, Spring 2026. Multicultural collaboration.</p><div class="num">06</div></div></div>
+  </div>
+</section>
+
+<section class="intl">
+  <div class="intl-box reveal">
+    <h2>🌍 Beyond Borders</h2>
+    <p>In Spring 2026, I participated in an academic mobility program at Poznań University of Economics and Business in Poland. Studying abroad allowed me to experience a different academic environment, connect with international students, explore new perspectives, and become more independent.</p>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-head"><span class="num">04</span><h2 class="reveal">Skills</h2></div>
+  <div class="skills-grid">
+    <div class="skill-card"><h3>Marketing & SMM</h3><ul><li>Social Media Marketing</li><li>Content Creation</li><li>Mobile Video Editing</li><li>Visual Storytelling</li><li>Customer Development</li><li>Market Analysis</li><li>Brand Communication</li></ul></div>
+    <div class="skill-card"><h3>Management</h3><ul><li>Project Coordination</li><li>Event Logistics</li><li>Team Coordination</li><li>Sales Management</li><li>KPI Monitoring</li><li>CRM Management</li><li>Operational Management</li></ul></div>
+    <div class="skill-card"><h3>Tools & Languages</h3><ul><li>amoCRM · Canva · Figma</li><li>CapCut · Google Workspace</li><li>Instagram · TikTok · Telegram</li><li>Kazakh — Native</li><li>Russian — Fluent</li><li>English — C1</li><li>Polish — Beginner</li></ul></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="reveal">Let's Create<br><span>Something ✨</span></h2>
+  <a href="mailto:turarovameruert5@gmail.com" class="email reveal">turarovameruert5@gmail.com</a>
+  <div class="links reveal">
+    <a href="https://www.instagram.com/meruxx1" target="_blank">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="tel:+77072529158">+7 707 252 91 58</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Meruert Turarova</span>
+  <span>Made with 💜 in Almaty</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX-10+'px';cursor.style.top=e.clientY-10+'px'});
+document.querySelectorAll('a,button,.proj,.exp-card,.btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // stagger skill items
+      if(e.target.classList.contains('skill-card')){
+        e.target.querySelectorAll('li').forEach((li,i)=>{li.style.transitionDelay=(i*0.08)+'s'});
+      }
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.exp-card,.proj,.skill-card').forEach(el=>observer.observe(el));
+
+// Stagger exp cards
+document.querySelectorAll('.exp-card').forEach((c,i)=>{c.style.transitionDelay=(i*0.1)+'s'});
+document.querySelectorAll('.proj').forEach((p,i)=>{p.style.transitionDelay=(i*0.1)+'s'});
+document.querySelectorAll('.skill-card').forEach((s,i)=>{s.style.transitionDelay=(i*0.15)+'s'});
+</script>
+</body>
+</html>
